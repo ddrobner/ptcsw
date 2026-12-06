@@ -1,5 +1,6 @@
 #include "CLI11.hpp"
 #include "wib.hpp"
+#include "crateid.hpp"
 #include <iostream>
 #include <format>
 

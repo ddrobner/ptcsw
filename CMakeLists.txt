@@ -8,6 +8,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(ptcsw
 	src/main.cpp
 	src/wib.cpp
+    src/peekpoke.cpp
+    src/crateid.cpp
 )
 
 target_include_directories(ptcsw PRIVATE

@@ -1,6 +1,7 @@
 #include "wib.hpp"
 
 #include "i2c.hpp"
+#include "CLI11.hpp"
 
 #include <iostream>
 #include <string>
@@ -22,4 +23,31 @@ namespace wib{
         }
         return 0;
     };
+
+    void register_cli(CLI::App& app) {
+        auto* wib_cmd = app.add_subcommand("wib");
+        wib_cmd->require_subcommand(1);
+
+        auto* on_cmd = wib_cmd->add_subcommand("on");
+        auto on_id = std::make_shared<int>(0);
+
+        on_cmd->add_option("wib_id", *on_id, "WIB ID (0-5)")
+        ->required()
+        ->check(CLI::Range(0, 5));
+
+        on_cmd->callback([on_id](){
+            power_on(*on_id, true);
+        });
+
+        auto* off_cmd = wib_cmd->add_subcommand("off");
+        auto off_id = std::make_shared<int>(0);
+
+        off_cmd->add_option("wib_id", *off_id, "WIB ID (0-5)")
+        ->required()
+        ->check(CLI::Range(0,5));
+
+        off_cmd->callback([off_id](){
+            power_on(*off_id, false);
+        });
+    }
 }

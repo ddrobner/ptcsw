@@ -2,6 +2,11 @@
 #include <cstdint>
 #include <array>
 
+// forward declaration
+namespace CLI {
+    class App;
+}
+
 namespace wib {
     constexpr uint8_t get_wib_reg(int wib_id) {
         constexpr std::array<uint8_t, 6> kRegs = {
@@ -14,4 +19,6 @@ namespace wib {
     }
 
     int power_on(int wib_id, bool power_state);
+
+    void register_cli(CLI::App& app);
 }

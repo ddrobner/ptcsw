@@ -1,8 +1,10 @@
 #include "crateid.hpp"
 
+#include "CLI11.hpp"
 #include "peekpoke.hpp"
 #include <cstdint>
 #include <string>
+#include <iostream>
 
 namespace crate {
     
@@ -32,5 +34,22 @@ namespace crate {
         }
 
         return binary_str;
+    }
+
+
+
+    void register_cli(CLI::App &app){
+        auto* crateid_cmd = app.add_subcommand("crateid");
+        crateid_cmd->require_subcommand(1);
+
+        auto* read_cmd = crateid_cmd->add_subcommand("read");
+        read_cmd->callback([]() -> void {
+            std::cout << "Crate ID: " << get_crate_id() << std::endl;
+        });
+
+        auto* display_cmd = crateid_cmd->add_subcommand("display");
+        display_cmd->callback([]() -> void {
+            std::cout << "Dip Switch Positions: " << crate_id_display(get_crate_id()) << std::endl;
+        });
     }
 }

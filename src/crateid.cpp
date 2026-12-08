@@ -42,9 +42,10 @@ namespace crate {
         auto* crateid_cmd = app.add_subcommand("crateid");
         crateid_cmd->require_subcommand(1);
 
+        //TODO: do we want to return this from the program somehow?
         auto* read_cmd = crateid_cmd->add_subcommand("read");
         read_cmd->callback([]() -> void {
-            std::cout << "Crate ID: " << get_crate_id() << std::endl;
+            std::cout << 255 - (get_crate_id() >> 24) << std::endl;
         });
 
         auto* display_cmd = crateid_cmd->add_subcommand("display");

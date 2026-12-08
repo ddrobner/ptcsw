@@ -11,6 +11,7 @@ add_executable(ptcsw
 	src/wib.cpp
     src/peekpoke.cpp
     src/crateid.cpp
+	src/sensors.cpp
 )
 
 target_include_directories(ptcsw PRIVATE

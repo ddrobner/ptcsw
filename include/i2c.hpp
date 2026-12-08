@@ -6,7 +6,6 @@
 #include <cstdint>
 #include <stdexcept>
 #include <string>
-#include <vector>
 
 class I2CDevice {
 public:
@@ -34,6 +33,14 @@ public:
         if (read(fd_, &val, 1) != 1) throw std::runtime_error("I2C read failed");
         return val;
     }
+
+    int16_t readReg16(uint8_t reg) {
+        if (write(fd_, &reg, 1) != 1) throw std::runtime_error("I2C register select failed");
+        uint8_t buf[2] = {0};
+        if (read(fd_, buf, 2) != 2) throw std::runtime_error("I2C 16-bit read failed");
+        return static_cast<int16_t>((buf[0] << 8) | buf[1]);
+    }
+
 
 private:
     int fd_ = -1;
